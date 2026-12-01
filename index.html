@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kasatria Periodic Table</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Screen 1: shown until the user signs in -->
+  <section id="login-screen" class="login">
+    <div class="login-card">
+      <h1>Kasatria Periodic Table</h1>
+      <p>Sign in with your Google account to load the data.</p>
+      <button id="google-signin" class="google-btn" type="button" disabled>
+        Sign in with Google
+      </button>
+      <p id="login-error" class="error" role="alert" hidden></p>
+    </div>
+  </section>
+
+  <!-- Screen 2: the visualization (built in Steps 5–7) -->
+  <section id="app" hidden>
+    <header class="topbar">
+      <span id="user-name"></span>
+      <button id="signout" type="button">Sign out</button>
+    </header>
+    <p id="status" class="status"></p>
+    <div id="container"></div>
+    <nav id="menu">
+      <button type="button" data-layout="table">TABLE</button>
+      <button type="button" data-layout="sphere">SPHERE</button>
+      <button type="button" data-layout="helix">HELIX</button>
+      <button type="button" data-layout="grid">GRID</button>
+    </nav>
+  </section>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+</script>
+</body>
+</html>
