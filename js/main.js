@@ -32,8 +32,9 @@ async function loadData() {
   try {
     const people = await fetchPeople();
     statusEl.textContent = '';
-    peopleCount = people.length;                  // NEW
-    view = createScene(container, people);        // CHANGED: save it in `view`
+    peopleCount = people.length;                  
+    view = createScene(container, people);     
+    setActiveButton('table');   
   } catch (err) {
     statusEl.textContent = err.message;
   }
@@ -69,11 +70,20 @@ function handleSignOut() {
 signInBtn.addEventListener('click', handleSignIn);
 signOutBtn.addEventListener('click', handleSignOut);
 
+function setActiveButton(name) {
+  document.querySelectorAll('#menu button').forEach((button) => {
+    const isActive = button.dataset.layout === name;
+    button.classList.toggle('active', isActive);
+    button.setAttribute('aria-pressed', isActive);
+  });
+}
+
 // NEW: every menu button flies the cards into its layout
 document.querySelectorAll('#menu button').forEach((button) => {
   button.addEventListener('click', () => {
     const layout = layouts[button.dataset.layout];
     view?.transform(layout(peopleCount), 2000);
+    setActiveButton(button.dataset.layout);
   });
 });
 

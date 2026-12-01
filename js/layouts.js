@@ -1,16 +1,22 @@
 import * as THREE from 'three';
+import { CONFIG } from './config.js';
+
+function centre(index, size) {
+  return index - (size - 1) / 2;
+}
 
 export function tableLayout(count) {
+  const { columns, cellWidth, cellHeight } = CONFIG.LAYOUT.table;
+  const rows = Math.ceil(count / columns);
   const targets = [];
 
   for (let i = 0; i < count; i++) {
-    const column = i % 20;
-    const row = Math.floor(i / 20);
+    const column = i % columns;
+    const row = Math.floor(i / columns);
 
     const target = new THREE.Object3D();
-    target.position.x = (column - 9.5) * 140;
-    target.position.y = -(row - 4.5) * 180;
-
+    target.position.x = centre(column, columns) * cellWidth;
+    target.position.y = -centre(row, rows) * cellHeight;
     targets.push(target);
   }
 
@@ -18,6 +24,7 @@ export function tableLayout(count) {
 }
 
 export function sphereLayout(count) {
+  const { radius, turnStep, rise } = CONFIG.LAYOUT.helix;
   const targets = [];
   const vector = new THREE.Vector3();
 
@@ -26,7 +33,7 @@ export function sphereLayout(count) {
     const theta = Math.sqrt(count * Math.PI) * phi;
 
     const target = new THREE.Object3D();
-    target.position.setFromSphericalCoords(900, phi, theta);
+    target.position.setFromSphericalCoords(radius, phi, theta);
 
     vector.copy(target.position).multiplyScalar(2);
     target.lookAt(vector);
@@ -38,19 +45,20 @@ export function sphereLayout(count) {
 }
 
 export function helixLayout(count) {
+  const { radius, turnStep, rise } = CONFIG.LAYOUT.helix;
   const targets = [];
   const vector = new THREE.Vector3();
-  const perStrand = Math.ceil(count / 2);  // 100 cards on each strand
+  const perStrand = Math.ceil(count / 2);
 
   for (let i = 0; i < count; i++) {
-    const strand = i % 2;              // 0 = strand A, 1 = strand B
-    const step = Math.floor(i / 2);    // position along its strand: 0 to 99
+    const strand = i % 2;
+    const step = Math.floor(i / 2);
 
-    const theta = step * 0.15 + strand * Math.PI;
-    const y = -(step - (perStrand - 1) / 2) * 18;
+    const theta = step * turnStep + strand * Math.PI;
+    const y = -centre(step, perStrand) * rise;
 
     const target = new THREE.Object3D();
-    target.position.setFromCylindricalCoords(1000, theta, y);
+    target.position.setFromCylindricalCoords(radius, theta, y);
 
     vector.set(target.position.x * 2, target.position.y, target.position.z * 2);
     target.lookAt(vector);
@@ -62,18 +70,20 @@ export function helixLayout(count) {
 }
 
 export function gridLayout(count) {
+  const { x: across, y: down, spacing } = CONFIG.LAYOUT.grid;
+  const perLayer = across * down;              
+  const layers = Math.ceil(count / perLayer);  
   const targets = [];
 
   for (let i = 0; i < count; i++) {
-    const x = i % 5;                      // 0 to 4: across
-    const y = Math.floor(i / 5) % 4;      // 0 to 3: down
-    const z = Math.floor(i / 20);         // 0 to 9: layer (depth)
+    const x = i % across;
+    const y = Math.floor(i / across) % down;
+    const z = Math.floor(i / perLayer);
 
     const target = new THREE.Object3D();
-    target.position.x = (x - 2) * 300;
-    target.position.y = -(y - 1.5) * 300;
-    target.position.z = -(z - 4.5) * 300;
-
+    target.position.x = centre(x, across) * spacing;
+    target.position.y = -centre(y, down) * spacing;
+    target.position.z = -centre(z, layers) * spacing;
     targets.push(target);
   }
 

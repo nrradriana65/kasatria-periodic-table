@@ -15,4 +15,18 @@ export const CONFIG = {
     'profile',
     'https://www.googleapis.com/auth/spreadsheets.readonly',
   ].join(' '),
+
+    // Net worth colour thresholds
+  NET_WORTH: {
+    MID: 100000,   // orange from here
+    HIGH: 200000,  // green from here
+  },
+
+  // Layout sizes. Change a number here, and the layout updates.
+  LAYOUT: {
+    table:  { columns: 20, cellWidth: 140, cellHeight: 180 },
+    sphere: { radius: 900 },
+    helix:  { radius: 1000, turnStep: 0.15, rise: 18 },
+    grid:   { x: 5, y: 4, spacing: 300 },
+  },
 };

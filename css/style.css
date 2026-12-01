@@ -137,9 +137,9 @@ body {
   box-shadow: 0 0 20px rgba(var(--rgb), 0.9);
 }
 
-.tile--low  { --rgb: 239, 68, 68; }   /* red */
-.tile--mid  { --rgb: 249, 140, 22; }  /* orange */
-.tile--high { --rgb: 34, 197, 94; }   /* green */
+.tile--low  { --rgb: 239, 48, 34; }   /* #EF3022 red */
+.tile--mid  { --rgb: 253, 202, 53; }  /* #FDCA35 orange-yellow */
+.tile--high { --rgb: 58, 159, 72; }   /* #3A9F48 green */
 
 .tile__top {
   width: 100%;
@@ -195,4 +195,30 @@ body {
 
 #menu button:hover {
   background: rgba(0, 255, 255, 0.4);
+}
+
+#menu button.active {
+  background: rgba(0, 255, 255, 0.4);
+  color: #fff;
+}
+
+#legend {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid rgba(127, 255, 255, 0.75);
+  background: rgba(0, 0, 0, 0.7);
+  color: rgba(127, 255, 255, 0.85);
+  font-size: 12px;
+}
+
+.legend__bar {
+  width: 120px;
+  height: 8px;
+  background: linear-gradient(to right, #ef3022, #fdca35, #3a9f48);
 }

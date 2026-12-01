@@ -1,6 +1,8 @@
+import { CONFIG } from './config.js';
+
 export function netWorthLevel(netWorth) {
-  if (netWorth >= 200000) return 'high';
-  if (netWorth >= 100000) return 'mid';
+  if (netWorth >= CONFIG.NET_WORTH.HIGH) return 'high';
+  if (netWorth >= CONFIG.NET_WORTH.MID) return 'mid';
   return 'low';
 }
 
